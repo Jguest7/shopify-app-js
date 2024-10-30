@@ -314,41 +314,8 @@
             "filePath": "src/server/authenticate/admin/types.ts",
             "syntaxKind": "TypeAliasDeclaration",
             "name": "AdminContext",
-            "value": "FeatureEnabled<Config['future'], 'wip_optionalScopesApi'> extends true\n    ? EmbeddedTypedAdminContext<Config, Resources> & ScopesContext\n    : EmbeddedTypedAdminContext<Config, Resources>",
+            "value": "EmbeddedTypedAdminContext<Config, Resources> & ScopesContext",
             "description": ""
-          },
-          "FeatureEnabled": {
-            "filePath": "src/server/future/flags.ts",
-            "syntaxKind": "TypeAliasDeclaration",
-            "name": "FeatureEnabled",
-            "value": "Future extends FutureFlags\n  ? Future[Flag] extends true\n    ? true\n    : false\n  : false",
-            "description": ""
-          },
-          "FutureFlags": {
-            "filePath": "src/server/future/flags.ts",
-            "name": "FutureFlags",
-            "description": "",
-            "members": [
-              {
-                "filePath": "src/server/future/flags.ts",
-                "syntaxKind": "PropertySignature",
-                "name": "unstable_newEmbeddedAuthStrategy",
-                "value": "boolean",
-                "description": "When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange). This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n\nLearn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).",
-                "isOptional": true,
-                "defaultValue": "false"
-              },
-              {
-                "filePath": "src/server/future/flags.ts",
-                "syntaxKind": "PropertySignature",
-                "name": "wip_optionalScopesApi",
-                "value": "boolean",
-                "description": "When enabled, the Scopes API will be available. This feature is in development and requires special permissions from Shopify for now.",
-                "isOptional": true,
-                "defaultValue": "false"
-              }
-            ],
-            "value": "export interface FutureFlags {\n  /**\n   * When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange).\n   * This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n   *\n   * Learn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).\n   *\n   * @default false\n   */\n  unstable_newEmbeddedAuthStrategy?: boolean;\n\n  /**\n   * When enabled, the Scopes API will be available. This feature is in development and requires special permissions from Shopify for now.\n   *\n   * @default false\n   */\n  wip_optionalScopesApi?: boolean;\n}"
           },
           "EmbeddedTypedAdminContext": {
             "filePath": "src/server/authenticate/admin/types.ts",
@@ -4754,41 +4721,8 @@
             "filePath": "src/server/authenticate/admin/types.ts",
             "syntaxKind": "TypeAliasDeclaration",
             "name": "AdminContext",
-            "value": "FeatureEnabled<Config['future'], 'wip_optionalScopesApi'> extends true\n    ? EmbeddedTypedAdminContext<Config, Resources> & ScopesContext\n    : EmbeddedTypedAdminContext<Config, Resources>",
+            "value": "EmbeddedTypedAdminContext<Config, Resources> & ScopesContext",
             "description": ""
-          },
-          "FeatureEnabled": {
-            "filePath": "src/server/future/flags.ts",
-            "syntaxKind": "TypeAliasDeclaration",
-            "name": "FeatureEnabled",
-            "value": "Future extends FutureFlags\n  ? Future[Flag] extends true\n    ? true\n    : false\n  : false",
-            "description": ""
-          },
-          "FutureFlags": {
-            "filePath": "src/server/future/flags.ts",
-            "name": "FutureFlags",
-            "description": "",
-            "members": [
-              {
-                "filePath": "src/server/future/flags.ts",
-                "syntaxKind": "PropertySignature",
-                "name": "unstable_newEmbeddedAuthStrategy",
-                "value": "boolean",
-                "description": "When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange). This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n\nLearn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).",
-                "isOptional": true,
-                "defaultValue": "false"
-              },
-              {
-                "filePath": "src/server/future/flags.ts",
-                "syntaxKind": "PropertySignature",
-                "name": "wip_optionalScopesApi",
-                "value": "boolean",
-                "description": "When enabled, the Scopes API will be available. This feature is in development and requires special permissions from Shopify for now.",
-                "isOptional": true,
-                "defaultValue": "false"
-              }
-            ],
-            "value": "export interface FutureFlags {\n  /**\n   * When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange).\n   * This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n   *\n   * Learn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).\n   *\n   * @default false\n   */\n  unstable_newEmbeddedAuthStrategy?: boolean;\n\n  /**\n   * When enabled, the Scopes API will be available. This feature is in development and requires special permissions from Shopify for now.\n   *\n   * @default false\n   */\n  wip_optionalScopesApi?: boolean;\n}"
           },
           "EmbeddedTypedAdminContext": {
             "filePath": "src/server/authenticate/admin/types.ts",
@@ -7166,11 +7100,11 @@
                 "filePath": "../shopify-api/lib/auth/scopes/index.ts",
                 "syntaxKind": "MethodDeclaration",
                 "name": "toArray",
-                "value": "() => any[]",
+                "value": "(returnOriginalScopes?: boolean) => any[]",
                 "description": "Returns an array with the current set of scopes."
               }
             ],
-            "value": "class AuthScopes {\n  public static SCOPE_DELIMITER = ',';\n\n  private compressedScopes: Set<string>;\n  private expandedScopes: Set<string>;\n\n  constructor(scopes: string | string[] | AuthScopes | undefined) {\n    let scopesArray: string[] = [];\n    if (typeof scopes === 'string') {\n      scopesArray = scopes.split(\n        new RegExp(`${AuthScopes.SCOPE_DELIMITER}\\\\s*`),\n      );\n    } else if (Array.isArray(scopes)) {\n      scopesArray = scopes;\n    } else if (scopes) {\n      scopesArray = Array.from(scopes.expandedScopes);\n    }\n\n    scopesArray = scopesArray\n      .map((scope) => scope.trim())\n      .filter((scope) => scope.length);\n\n    const impliedScopes = this.getImpliedScopes(scopesArray);\n\n    const scopeSet = new Set(scopesArray);\n    const impliedSet = new Set(impliedScopes);\n\n    this.compressedScopes = new Set(\n      [...scopeSet].filter((x) => !impliedSet.has(x)),\n    );\n    this.expandedScopes = new Set([...scopeSet, ...impliedSet]);\n  }\n\n  /**\n   * Checks whether the current set of scopes includes the given one.\n   */\n  public has(scope: string | string[] | AuthScopes | undefined) {\n    let other: AuthScopes;\n\n    if (scope instanceof AuthScopes) {\n      other = scope;\n    } else {\n      other = new AuthScopes(scope);\n    }\n\n    return (\n      other.toArray().filter((x) => !this.expandedScopes.has(x)).length === 0\n    );\n  }\n\n  /**\n   * Checks whether the current set of scopes equals the given one.\n   */\n  public equals(otherScopes: string | string[] | AuthScopes | undefined) {\n    let other: AuthScopes;\n\n    if (otherScopes instanceof AuthScopes) {\n      other = otherScopes;\n    } else {\n      other = new AuthScopes(otherScopes);\n    }\n\n    return (\n      this.compressedScopes.size === other.compressedScopes.size &&\n      this.toArray().filter((x) => !other.has(x)).length === 0\n    );\n  }\n\n  /**\n   * Returns a comma-separated string with the current set of scopes.\n   */\n  public toString() {\n    return this.toArray().join(AuthScopes.SCOPE_DELIMITER);\n  }\n\n  /**\n   * Returns an array with the current set of scopes.\n   */\n  public toArray() {\n    return [...this.compressedScopes];\n  }\n\n  private getImpliedScopes(scopesArray: string[]): string[] {\n    return scopesArray.reduce((array: string[], current: string) => {\n      const matches = current.match(/^(unauthenticated_)?write_(.*)$/);\n      if (matches) {\n        array.push(`${matches[1] ? matches[1] : ''}read_${matches[2]}`);\n      }\n\n      return array;\n    }, []);\n  }\n}"
+            "value": "class AuthScopes {\n  public static SCOPE_DELIMITER = ',';\n\n  private compressedScopes: Set<string>;\n  private expandedScopes: Set<string>;\n  private originalScopes: Set<string>;\n\n  constructor(scopes: string | string[] | AuthScopes | undefined) {\n    let scopesArray: string[] = [];\n    if (typeof scopes === 'string') {\n      scopesArray = scopes.split(\n        new RegExp(`${AuthScopes.SCOPE_DELIMITER}\\\\s*`),\n      );\n    } else if (Array.isArray(scopes)) {\n      scopesArray = scopes;\n    } else if (scopes) {\n      scopesArray = Array.from(scopes.expandedScopes);\n    }\n\n    scopesArray = scopesArray\n      .map((scope) => scope.trim())\n      .filter((scope) => scope.length);\n\n    const impliedScopes = this.getImpliedScopes(scopesArray);\n\n    const scopeSet = new Set(scopesArray);\n    const impliedSet = new Set(impliedScopes);\n\n    this.compressedScopes = new Set(\n      [...scopeSet].filter((x) => !impliedSet.has(x)),\n    );\n    this.expandedScopes = new Set([...scopeSet, ...impliedSet]);\n    this.originalScopes = scopeSet;\n  }\n\n  /**\n   * Checks whether the current set of scopes includes the given one.\n   */\n  public has(scope: string | string[] | AuthScopes | undefined) {\n    let other: AuthScopes;\n\n    if (scope instanceof AuthScopes) {\n      other = scope;\n    } else {\n      other = new AuthScopes(scope);\n    }\n\n    return (\n      other.toArray().filter((x) => !this.expandedScopes.has(x)).length === 0\n    );\n  }\n\n  /**\n   * Checks whether the current set of scopes equals the given one.\n   */\n  public equals(otherScopes: string | string[] | AuthScopes | undefined) {\n    let other: AuthScopes;\n\n    if (otherScopes instanceof AuthScopes) {\n      other = otherScopes;\n    } else {\n      other = new AuthScopes(otherScopes);\n    }\n\n    return (\n      this.compressedScopes.size === other.compressedScopes.size &&\n      this.toArray().filter((x) => !other.has(x)).length === 0\n    );\n  }\n\n  /**\n   * Returns a comma-separated string with the current set of scopes.\n   */\n  public toString() {\n    return this.toArray().join(AuthScopes.SCOPE_DELIMITER);\n  }\n\n  /**\n   * Returns an array with the current set of scopes.\n   */\n  public toArray(returnOriginalScopes = false) {\n    return returnOriginalScopes\n      ? [...this.originalScopes]\n      : [...this.compressedScopes];\n  }\n\n  private getImpliedScopes(scopesArray: string[]): string[] {\n    return scopesArray.reduce((array: string[], current: string) => {\n      const matches = current.match(/^(unauthenticated_)?write_(.*)$/);\n      if (matches) {\n        array.push(`${matches[1] ? matches[1] : ''}read_${matches[2]}`);\n      }\n\n      return array;\n    }, []);\n  }\n}"
           },
           "SessionParams": {
             "filePath": "../shopify-api/lib/session/types.ts",
@@ -8027,6 +7961,53 @@
             "value": "FeatureEnabled<Future, 'lineItemBilling'> extends true ? BillingConfigOneTimePlan | BillingConfigSubscriptionLineItemPlan : BillingConfigLegacyItem",
             "description": ""
           },
+          "FeatureEnabled": {
+            "filePath": "../shopify-api/dist/ts/future/flags.d.ts",
+            "syntaxKind": "TypeAliasDeclaration",
+            "name": "FeatureEnabled",
+            "value": "Future extends FutureFlags ? Future[Flag] extends true ? true : false : false",
+            "description": ""
+          },
+          "FutureFlags": {
+            "filePath": "../shopify-api/dist/ts/future/flags.d.ts",
+            "name": "FutureFlags",
+            "description": "Future flags are used to enable features that are not yet available by default.",
+            "members": [
+              {
+                "filePath": "../shopify-api/dist/ts/future/flags.d.ts",
+                "syntaxKind": "PropertySignature",
+                "name": "customerAddressDefaultFix",
+                "value": "boolean",
+                "description": "Change the CustomerAddress classes to expose a `is_default` property instead of `default` when fetching data. This resolves a conflict with the default() method in that class.",
+                "isOptional": true
+              },
+              {
+                "filePath": "../shopify-api/dist/ts/future/flags.d.ts",
+                "syntaxKind": "PropertySignature",
+                "name": "lineItemBilling",
+                "value": "boolean",
+                "description": "Enable line item billing, to make billing configuration more similar to the GraphQL API.",
+                "isOptional": true
+              },
+              {
+                "filePath": "../shopify-api/dist/ts/future/flags.d.ts",
+                "syntaxKind": "PropertySignature",
+                "name": "unstable_managedPricingSupport",
+                "value": "boolean",
+                "description": "Enable support for managed pricing, so apps can check for payments without needing a billing config.",
+                "isOptional": true
+              },
+              {
+                "filePath": "../shopify-api/dist/ts/future/flags.d.ts",
+                "syntaxKind": "PropertySignature",
+                "name": "v10_lineItemBilling",
+                "value": "boolean",
+                "description": "Enable line item billing, to make billing configuration more similar to the GraphQL API. Default enabling of this feature has been moved to v11. Use lineItemBilling instead.",
+                "isOptional": true
+              }
+            ],
+            "value": "export interface FutureFlags {\n    /**\n     * Enable line item billing, to make billing configuration more similar to the GraphQL API. Default enabling of this\n     * feature has been moved to v11. Use lineItemBilling instead.\n     */\n    v10_lineItemBilling?: boolean;\n    /**\n     * Enable line item billing, to make billing configuration more similar to the GraphQL API.\n     */\n    lineItemBilling?: boolean;\n    /**\n     * Enable support for managed pricing, so apps can check for payments without needing a billing config.\n     */\n    unstable_managedPricingSupport?: boolean;\n    /**\n     * Change the CustomerAddress classes to expose a `is_default` property instead of `default` when fetching data. This\n     * resolves a conflict with the default() method in that class.\n     */\n    customerAddressDefaultFix?: boolean;\n}"
+          },
           "BillingConfigOneTimePlan": {
             "filePath": "../shopify-api/dist/ts/lib/billing/types.d.ts",
             "name": "BillingConfigOneTimePlan",
@@ -8505,18 +8486,9 @@
                 "description": "When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange). This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n\nLearn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).",
                 "isOptional": true,
                 "defaultValue": "false"
-              },
-              {
-                "filePath": "src/server/future/flags.ts",
-                "syntaxKind": "PropertySignature",
-                "name": "wip_optionalScopesApi",
-                "value": "boolean",
-                "description": "When enabled, the Scopes API will be available. This feature is in development and requires special permissions from Shopify for now.",
-                "isOptional": true,
-                "defaultValue": "false"
               }
             ],
-            "value": "export interface FutureFlags {\n  /**\n   * When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange).\n   * This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n   *\n   * Learn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).\n   *\n   * @default false\n   */\n  unstable_newEmbeddedAuthStrategy?: boolean;\n\n  /**\n   * When enabled, the Scopes API will be available. This feature is in development and requires special permissions from Shopify for now.\n   *\n   * @default false\n   */\n  wip_optionalScopesApi?: boolean;\n}"
+            "value": "export interface FutureFlags {\n  /**\n   * When enabled, embedded apps will fetch access tokens via [token exchange](https://shopify.dev/docs/apps/auth/get-access-tokens/token-exchange).\n   * This assumes the app has scopes declared for [Shopify managing installation](https://shopify.dev/docs/apps/auth/installation#shopify-managed-installation).\n   *\n   * Learn more about this [new embedded app auth strategy](https://shopify.dev/docs/api/shopify-app-remix#embedded-auth-strategy).\n   *\n   * @default false\n   */\n  unstable_newEmbeddedAuthStrategy?: boolean;\n}"
           }
         }
       }
