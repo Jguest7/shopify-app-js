@@ -1,5 +1,7 @@
 # @shopify/shopify-app-session-storage-prisma
 
+## 5.1.6
+
 ## 5.1.5
 
 ### Patch Changes
